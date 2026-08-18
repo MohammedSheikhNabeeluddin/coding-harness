@@ -1,0 +1,33 @@
+{
+  "name": "forge-code-agent",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,ui -c yellow,cyan \"npm:dev:server\" \"npm:dev:ui\"",
+    "dev:server": "cargo run --bin forge-server",
+    "dev:ui": "vite",
+    "install:strix": "powershell -ExecutionPolicy Bypass -File scripts/install-strix.ps1",
+    "build": "npm run build:ui && cargo build --release",
+    "build:ui": "tsc -p tsconfig.json --noEmit && vite build",
+    "start": "cargo run --release --bin forge-server",
+    "test": "cargo test",
+    "check": "cargo fmt --check && cargo clippy --all-targets -- -D warnings && npm run build:ui"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,75 @@
+Project Title: Forge - Autonomous Multi-Agent Coding System
+
+Team Name: [Your Team Name]
+
+Problem Statement: Modern software development requires juggling multiple tools for coding, testing, security auditing, and research. Developers context-switch constantly between IDEs, linters, security scanners, and documentation, losing productivity and missing critical issues. Existing AI coding assistants are single-agent systems that handle one task at a time, lack real-time collaboration, and provide no integrated security scanning. There is no unified platform that combines autonomous multi-agent coordination, web research, security penetration testing, and live streaming output in a single interface.
+
+Domain: AI/ML, Developer Tools, Cybersecurity
+
+Team Members:
+[Add Team Member 1]
+[Add Team Member 2]
+[Add Team Member 3]
+
+
+Details    
+
+What problems are you solving? (in about 1500 characters) 
+Forge solves the fragmentation problem in modern software development workflows. Currently developers must use separate tools for code generation, testing, security scanning, documentation, and research, leading to context-switching overhead and missed integration opportunities. Traditional AI coding assistants operate as single agents with limited scope, unable to coordinate multiple specialized tasks simultaneously. Security testing is typically an afterthought, performed late in development when fixes are expensive. Forge addresses these issues by orchestrating up to 60 concurrent specialist agents that collaborate in real-time. The system integrates web research via DuckDuckGo, repository analysis, architecture review, security scanning via Sentinel penetration testing, and quality assurance into a unified workflow. The Rust backend ensures high performance and memory safety while the React frontend provides live streaming output so developers can monitor agent progress in real-time. By combining multi-agent coordination with integrated security scanning and a polished dark-theme interface, Forge eliminates the need for multiple disconnected tools and enables developers to ship secure, high-quality code faster.
+
+Briefly explain the uniqueness of innovation. (in about 1500 characters)
+Forge innovates through a multi-agent swarm architecture coordinating up to 60 specialized AI agents simultaneously. Six distinct agent roles operate in parallel: web_research agents query DuckDuckGo with 3-retry logic for real-time information, repository agents scan file structures and code patterns, architecture agents analyze system design and dependencies, testing agents evaluate test coverage, security agents review vulnerabilities, and documentation agents assess completeness. These specialists are read-only, each running 6 turns per task via a semaphore pool. A single coordinator agent holds exclusive write access to the workspace, preventing race conditions and ensuring safe file mutations. The system integrates Sentinel, a penetration-testing engine that creates isolated workspace snapshots up to 250MB, executes within a Docker-sandboxed Kali Linux environment, and produces audit-ready reports in Markdown, JSON, and SARIF formats. Sentinel supports three scan modes (quick, standard, deep) with configurable timeout and budget controls. The agent state machine progresses through nine phases: idle, planning, researching, security_scanning, security_fixing, quality_fixing, executing, verifying, and summarizing. Real-time SSE streaming broadcasts every agent event to the UI. This combination of coordinated multi-agent intelligence, integrated security testing, and transparent execution represents a significant advancement over existing single-purpose coding tools.
+
+Concept and Objectives. (in about 1500 characters)
+The core concept behind Forge is autonomous multi-agent collaboration for software development tasks. The system employs a coordinator-specialist architecture where a single coordinator agent maintains exclusive write access to the workspace while multiple read-only specialists investigate, research, and analyze in parallel. The objectives are to eliminate developer context-switching by unifying coding, testing, security, and research in one platform; to improve code quality through concurrent specialist review; to shift security left by integrating penetration testing into the development workflow; and to provide transparency through real-time streaming output. The system aims to reduce time-to-ship by automating routine tasks while keeping developers informed and in control. Forge targets a balance between automation and oversight, allowing developers to set high-level goals while agents handle implementation details. The bounded execution model with configurable turn limits and repair passes ensures predictable behavior and prevents runaway costs. The architecture supports multiple LLM providers through OpenAI-compatible APIs, making it adaptable to different model capabilities and pricing. Future objectives include expanding specialist roles, adding collaborative multi-developer support, and integrating with popular version control platforms.
+
+Specify the potential areas of application in market. (in about 1500 characters)
+Forge has broad market potential across several sectors. In enterprise software development, teams can use Forge to accelerate feature development while maintaining security compliance through integrated penetration testing. Startups benefit from reduced development costs by automating code review, testing, and documentation tasks. In cybersecurity consulting, Forge provides automated security auditing with remediation suggestions, enabling faster vulnerability assessments. Educational institutions can leverage the system for teaching secure coding practices with hands-on demonstrations of vulnerability detection and fixing. Open source maintainers gain automated code review and security scanning for community contributions. DevOps teams integrate Forge into CI/CD pipelines for automated security scanning and quality assurance. The system also serves independent developers who need enterprise-grade tooling without large team overhead. Financial services and healthcare organizations requiring strict security compliance benefit from the integrated Sentinel security scanning that produces audit-ready reports in Markdown, JSON, and SARIF formats. The consulting market for security assessments represents a significant opportunity where Forge can automate routine penetration testing while human experts focus on complex analysis. The growing demand for AI-assisted development tools positions Forge as a premium solution combining coding assistance with security and quality assurance.
+
+Current development status of the application. (in about 500 characters)
+Forge is at version 0.2.0 with core functionality complete. The Rust backend handles agent orchestration and session management. The React frontend provides a complete UI with real-time streaming. Six slash commands are operational. Sentinel security integration is functional with Docker sandboxing. The system supports up to 60 concurrent agents. Session persistence and crash recovery are implemented. The project passes cargo tests and TypeScript checks.
+
+
+Reviewer’s Section    
+
+Is it a new concept or technology? (Yes or No)
+Yes
+
+Is there any pre-established art on the concept? (in about 300 characters)
+Multi-agent systems exist in research, and AI coding assistants like Copilot are established. However, no product combines 60 coordinated specialist agents with integrated Docker-sandboxed penetration testing and real-time streaming. Current solutions are single-agent or lack security.
+
+Background for getting the Idea?
+The idea emerged from observing developers juggling multiple disconnected tools during hackathons and production work. Security testing was always an afterthought, and existing AI assistants handled only single tasks without coordination. We envisioned a system where specialized agents collaborate simultaneously while developers monitor progress in real-time, combining coding assistance with integrated security scanning.
+
+Who are the target users and why? (in about 300 characters)
+Software developers seeking faster workflows. Cybersecurity professionals needing automated security auditing. Devops teams integrating security into CI/CD. Educational institutions teaching secure coding. Individual developers and enterprise teams requiring compliance-ready security.
+
+Any unique features? Explain. (in about 300 characters)
+60-agent swarm with specialized roles, integrated Sentinel penetration testing in Docker sandboxes, real-time SSE streaming, workspace path safety enforcement, compact handoff summaries, and configurable execution limits with automatic repair passes. Rust backend ensures performance.
+
+How is this project made and used? (in about 300 characters)
+Built with Rust backend using Axum and Tokio, React 19 frontend with dark-theme UI, and TypeScript shared types. Users run npm dev, access UI at localhost 5173, type tasks, and agents execute automatically. Slash commands trigger workflows. Real-time output streams via SSE.
+
+
+Innovation and Uniqueness    
+
+Existing Solution vs. Proposed Solution (in about 1500 characters)
+Existing solutions like GitHub Copilot, Cursor, and ChatGPT provide single-agent code generation with no multi-agent coordination. They lack integrated security testing, requiring developers to use separate tools like SonarQube or Snyk. These tools operate asynchronously after code completion rather than during development. Security scanning is disconnected from the coding workflow, and results require manual interpretation and remediation. No existing product provides real-time visibility into multiple concurrent AI agents working on different aspects of a task. Current AI assistants have no concept of specialist roles or coordinated parallel investigation. The proposed Forge solution differs fundamentally by orchestrating up to 60 specialist agents simultaneously, each with specific expertise. The coordinator-specialist architecture ensures safe concurrent operations while maximizing parallelism. Integrated Sentinel penetration testing runs within the development workflow using Docker-sandboxed Kali environments, producing audit-ready reports automatically. Real-time SSE streaming provides transparency into agent activities, tool outputs, and progress. The bounded execution model with repair passes ensures predictable behavior and quality outcomes. Forge combines the speed of AI assistance with multi-agent review thoroughness and integrated penetration testing security, creating a unified platform that eliminates tool fragmentation and context-switching overhead.
+
+Current Limitations of the project (in about 1500 characters)
+Forge currently has several limitations. The system requires a running LLM API endpoint, adding operational complexity and cost. The 60-agent cap, while generous, may be insufficient for extremely large codebases requiring more parallel specialists. Session persistence uses JSON files rather than a database, limiting scalability for production deployments. The DuckDuckGo web research scraping approach may be unreliable if the search engine changes its HTML structure. Docker is required for Sentinel security scanning, adding deployment prerequisites. The React frontend is a single 1391-line file that would benefit from component decomposition for maintainability. Error handling for LLM API failures, while including fallback models, could be more robust with retry strategies and circuit breakers. The workspace tool runtime enforces path safety but does not currently support remote repositories or cloud-based development environments. Memory usage may increase with many concurrent agents and large session histories. The system lacks collaborative features for multi-developer teams working on the same project simultaneously. Integration with version control platforms like GitHub is not yet implemented, requiring manual repository management. The compact command generates summaries but does not yet support automatic context injection from previous sessions. Testing coverage could be expanded beyond the current cargo test suite to include integration tests and end-to-end UI tests.
+
+
+Reference and Links    
+
+References (if any) (in about 150-200 characters)
+Sentinel v1.5.3 security scanner. Axum web framework by Tokio team. DuckDuckGo HTML search API. OpenAI API specification for LLM integration. Docker containerization for sandboxed execution.
+
+GitHub Repository Link
+[Add your GitHub repository URL here]
+
+A glimpse of the project / screenshots
+[Screenshots would be placed here - run the application and capture the UI]
+
+Project website link / URL (if any)
+[Add project website URL if available]

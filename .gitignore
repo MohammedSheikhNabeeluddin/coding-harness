@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+.forge/
+.env
+coverage/
+workspace/*
+!workspace/.gitkeep
+npm-debug.log*
